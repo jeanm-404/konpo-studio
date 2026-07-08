@@ -1,0 +1,169 @@
+/* Voice Playground (Ticket 002) — plain diagnostic. Reuses .os-page tokens
+   from brain.css for chrome; the readout is deliberately monospace and quiet. */
+.vp-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 0 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.vp-title {
+  font-family: var(--os-display);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+.vp-lede {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--os-text-2);
+  max-width: 520px;
+}
+
+.vp-controls { margin-top: 28px; }
+.vp-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--os-r-md);
+  background: var(--os-surface);
+  border: var(--os-hairline) solid var(--os-border);
+  color: var(--os-text);
+  font-family: var(--os-font);
+  font-size: 15px;
+  line-height: 1.45;
+  resize: none;
+}
+.vp-input:focus { outline: none; border-color: var(--os-accent); box-shadow: 0 0 0 3px var(--os-accent-soft); }
+.vp-controls__row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.vp-reg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--os-mono);
+  font-size: 12px;
+  color: var(--os-text-3);
+}
+.vp-reg select {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--os-r-md);
+  background: var(--os-surface);
+  border: var(--os-hairline) solid var(--os-border);
+  color: var(--os-text);
+  font-family: var(--os-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+.vp-run {
+  margin-left: auto;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: var(--os-r-full);
+  background: var(--os-btn-bg);
+  color: var(--os-btn-text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--os-base) var(--os-ease-out), opacity 0.15s;
+}
+.vp-run:hover:not(:disabled) { background: var(--os-accent); color: #fff; }
+.vp-run:disabled { opacity: 0.5; cursor: default; }
+
+.vp-error {
+  margin-top: 18px;
+  font-family: var(--os-mono);
+  font-size: 12px;
+  color: #d74843;
+}
+
+/* the readout — monospace, one variant per stanza */
+.vp-readout { margin-top: 28px; font-family: var(--os-mono); }
+.vp-variant { padding: 16px 0; border-top: var(--os-hairline) solid var(--os-border-subtle); }
+.vp-variant:first-child { border-top: none; }
+.vp-line {
+  font-family: var(--os-font);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--os-text);
+  letter-spacing: 0.01em;
+}
+.vp-meta { margin-top: 8px; font-size: 11.5px; color: var(--os-text-3); }
+.vp-flags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.vp-flag { font-size: 11.5px; }
+.vp-flag--clean { color: #2f9e63; }
+.vp-flag--warn { color: #c47a1e; }
+[data-theme="dark"] .vp-flag--clean { color: #58c98a; }
+[data-theme="dark"] .vp-flag--warn { color: #e0a94a; }
+.vp-note {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: var(--os-hairline) solid var(--os-border-subtle);
+  font-size: 11px;
+  color: var(--os-text-3);
+  line-height: 1.5;
+}
+
+/* the brain panels */
+.vp-panels {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.vp-panels__label {
+  font-family: var(--os-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--os-text-3);
+  margin-bottom: 10px;
+}
+.vp-panel {
+  padding: 14px 16px;
+  background: var(--os-surface);
+  border: var(--os-hairline) solid var(--os-border-subtle);
+  border-radius: var(--os-r-lg);
+  margin-bottom: 8px;
+}
+.vp-panel__id {
+  font-family: var(--os-mono);
+  font-size: 11px;
+  color: var(--os-accent);
+  margin-bottom: 8px;
+}
+.vp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.vp-list > li {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--os-text-2);
+  padding-left: 12px;
+  position: relative;
+}
+.vp-list > li::before { content: '·'; position: absolute; left: 0; color: var(--os-text-3); }
+.vp-kv { display: flex; flex-direction: column; gap: 5px; }
+.vp-kv__row { display: flex; gap: 8px; font-size: 12px; line-height: 1.45; }
+.vp-kv__key {
+  font-family: var(--os-mono);
+  font-size: 11px;
+  color: var(--os-text-3);
+  flex-shrink: 0;
+  min-width: 88px;
+}
+.vp-kv__val { color: var(--os-text-2); }
+.vp-kv .vp-kv { margin-left: 4px; padding-left: 8px; border-left: var(--os-hairline) solid var(--os-border-subtle); }
+
+.vp-panels::-webkit-scrollbar { width: 5px; }
+.vp-panels::-webkit-scrollbar-thumb { background: var(--os-border); border-radius: 99px; }
+
+@media (max-width: 900px) {
+  .vp-grid { grid-template-columns: 1fr; gap: 32px; }
+  .vp-panels { position: static; max-height: none; }
+}

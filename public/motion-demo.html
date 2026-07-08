@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Konpo — motion.md · feel it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#F3F4F8; --panel:#FFFFFF; --ink:#14151A; --ink-2:#494E59;
+    --ink-3:#868C99; --hairline:#E5E7EF; --accent:#9680FF; --accent-deep:#5A4BC2;
+    --grid:#DDE0EA;
+    --disp:'Space Grotesk',system-ui,-apple-system,sans-serif;
+    --mono:'Space Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--canvas);
+    background-image:radial-gradient(var(--grid) 1px,transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink); font-family:var(--disp);
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+    padding:40px 20px 72px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header.top{margin-bottom:40px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+  h1{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-.02em;margin:0 0 12px;line-height:1.02}
+  .lede{font-size:17px;color:var(--ink-2);max-width:60ch;margin:0}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--hairline);background:var(--panel);border-radius:999px;padding:5px 11px;color:var(--ink-2);margin-bottom:18px}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  section.block{background:var(--panel);border:1px solid var(--hairline);border-radius:18px;padding:26px 26px 30px;margin-bottom:26px;
+    box-shadow:0 1px 0 rgba(20,21,26,.02),0 18px 40px -34px rgba(20,21,26,.5)}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 6px}
+  h2{font-size:23px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+  .sub{font-size:15px;color:var(--ink-2);margin:0 0 22px;max-width:64ch}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+  button{font-family:var(--disp);font-size:14px;font-weight:500;color:var(--ink);background:var(--panel);
+    border:1px solid var(--hairline);border-radius:10px;padding:9px 15px;cursor:pointer;transition:transform .12s cubic-bezier(.4,0,.2,1),border-color .12s,background .12s}
+  button:hover{border-color:var(--ink-3)}
+  button:active{transform:scale(.97)}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.primary:hover{background:#000}
+  button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-deep);background:rgba(150,128,255,.08)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .seg{display:inline-flex;border:1px solid var(--hairline);border-radius:10px;overflow:hidden}
+  .seg button{border:0;border-radius:0;border-right:1px solid var(--hairline)}
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:rgba(150,128,255,.1)}
+  .ctl-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
+
+  .graph{width:100%;height:auto;display:block;background:#FBFBFE;border:1px solid var(--hairline);border-radius:14px}
+  .axis-txt{font-family:var(--mono);font-size:10px;fill:var(--ink-3);letter-spacing:.06em}
+
+  .tracks{margin-top:20px;display:grid;gap:14px}
+  .track-row{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}
+  .track-meta .nm{font-family:var(--mono);font-size:13px;font-weight:700}
+  .track-meta .aka{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.06em}
+  .track-meta .bz{font-family:var(--mono);font-size:10px;color:var(--ink-2);margin-top:3px;word-break:break-all}
+  .track{position:relative;height:26px;border-radius:999px;background:#EFF0F6;border:1px solid var(--hairline)}
+  .track .rest{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:var(--grid)}
+  .dot{position:absolute;left:4px;top:50%;transform:translate(0,-50%);width:18px;height:18px;border-radius:50%;background:var(--ink)}
+  .dot.accent{background:var(--accent)}
+  @media(max-width:560px){.track-row{grid-template-columns:1fr}}
+
+  .proofs{display:grid;grid-template-columns:1fr;gap:26px}
+  .stagewrap{display:flex;justify-content:center;margin:6px 0 18px}
+  .stage{position:relative;width:300px;max-width:100%;aspect-ratio:4/5;background:#F7F8FC;border:1px solid var(--hairline);border-radius:12px;overflow:hidden;transition:aspect-ratio .35s}
+  .stage.tall{aspect-ratio:9/16}
+  .badge-still{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent-deep);background:rgba(150,128,255,.12);border:1px solid rgba(150,128,255,.4);padding:3px 8px;border-radius:6px;opacity:0;transition:opacity .2s}
+  .stage.showstill .badge-still{opacity:1}
+  .badge-loop{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent-deep);background:rgba(150,128,255,.12);border:1px solid rgba(150,128,255,.4);padding:3px 8px;border-radius:6px;opacity:0;transition:opacity .2s}
+  .stage.showloop .badge-loop{opacity:1}
+  .aspect-tag{position:absolute;bottom:10px;right:12px;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+  .comp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .comp-inner{position:relative;width:210px;height:210px}
+
+  .form{position:absolute;width:66px;height:66px;border-radius:20px;background:var(--ink-2);opacity:0}
+  .form.f-accent{background:var(--accent);z-index:5}
+  .wordmark-mask{position:absolute;left:0;right:0;bottom:16px;height:34px;overflow:hidden;display:flex;justify-content:center}
+  .wordmark{font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:-.02em;color:var(--ink);transform:translateY(115%)}
+
+  .venn circle{fill:none;stroke:var(--ink);stroke-width:2.5}
+  .venn .lens{opacity:0}
+  .gA,.gB{transform:translateX(0)}
+
+  .sky{position:absolute;inset:0}
+  .skyA{background:linear-gradient(180deg,#E4E7FF 0%,#BFC6FF 55%,#9AA2F5 100%)}
+  .skyB{background:linear-gradient(180deg,#9680FF 0%,#6E5FD4 52%,#332C63 100%);clip-path:inset(0 0 100% 0)}
+  .sun{position:absolute;left:50%;top:38%;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.85);transform:translate(-50%,-50%);opacity:.9}
+  .skyB .sun{background:rgba(150,128,255,.9);box-shadow:0 0 40px 8px rgba(150,128,255,.35)}
+
+  .note{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin:2px 0 0;text-align:center}
+  .legend{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:16px;line-height:1.7}
+  .legend b{color:var(--ink-2);font-weight:700}
+  footer{font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center;margin-top:8px}
+  .rm-note{font-family:var(--mono);font-size:11px;color:var(--accent-deep);margin-left:auto}
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="pill"><span class="dot"></span>candidate · konpo-brain/motion.md</div>
+    <p class="eyebrow">motion identity — socials</p>
+    <h1>Timed to a heartbeat,<br>not a metronome.</h1>
+    <p class="lede">Three words run the brand — component, heart, depth — and become three ways of moving: integral, human, layered. Below: the easing family playing side by side, then three proofs. Social autoplays and repeats, so each proof is authored loop-safe — hit Loop to watch it resolve and return with no seam.</p>
+  </header>
+
+  <section class="block" aria-labelledby="lab-h">
+    <p class="kicker">easing lab</p>
+    <h2 id="lab-h">Feel the four curves at once</h2>
+    <p class="sub">Position over time. The In curve is the product's own standard — social ratifies it. During and Out hold at the start (0.80) then release: the beat of tension before movement. Signature is the brand reveal, carried in periwinkle.</p>
+
+    <div class="controls">
+      <button class="primary" id="playLab" aria-label="Play all curves">▶ Play all</button>
+      <button id="loopLab" aria-pressed="false" aria-label="Loop playback">Loop</button>
+      <span class="ctl-label">duration</span>
+      <div class="seg" role="group" aria-label="Duration">
+        <button data-dur="200" aria-pressed="false">beat 200</button>
+        <button data-dur="400" aria-pressed="false">base 400</button>
+        <button data-dur="640" aria-pressed="true">reveal 640</button>
+      </div>
+      <span class="rm-note" id="rmNote" hidden>reduced motion on — curves snap</span>
+    </div>
+
+    <svg class="graph" id="graph" viewBox="0 0 700 340" role="img" aria-label="Graph of four easing curves, progress over time">
+      <g id="gridlines"></g>
+      <text class="axis-txt" x="44" y="326">t = 0</text>
+      <text class="axis-txt" x="640" y="326">t = 1</text>
+      <text class="axis-txt" x="8" y="300" transform="rotate(-90 8 300)">progress →</text>
+      <g id="curves"></g>
+      <line id="playhead" x1="44" y1="24" x2="44" y2="300" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 4" opacity="0"/>
+      <g id="dots"></g>
+    </svg>
+
+    <div class="tracks" id="tracks"></div>
+
+    <p class="legend">
+      <b>In → standard</b> · cubic-bezier(0.40, 0.00, 0.20, 1.00) · arrivals, most reveals<br>
+      <b>During → transition</b> · cubic-bezier(0.80, 0.00, 0.20, 1.00) · morphs, state changes, layer moves<br>
+      <b>Out → exit</b> · cubic-bezier(0.80, 0.00, 0.40, 1.00) · departures, outro<br>
+      <b>signature</b> · cubic-bezier(0.165, 0.84, 0.44, 1.00) · the brand reveal
+    </p>
+  </section>
+
+  <section class="block" aria-labelledby="proof-h">
+    <p class="kicker">three proofs · loop-safe</p>
+    <h2 id="proof-h">The system in motion</h2>
+    <p class="sub">Each renders for a 4:5 feed post and a 9:16 story — same composition, different canvas. Play runs it once; Loop runs the loop-safe cycle so you can judge the seam; Still shows the key-frame that ships to a static feed and doubles as the loop reference.</p>
+
+    <div class="proofs">
+
+      <div data-proof="sting">
+        <div class="controls">
+          <button class="primary act-play">▶ Play sting</button>
+          <button class="act-loop" aria-pressed="false">Loop</button>
+          <span class="ctl-label">canvas</span>
+          <div class="seg act-aspect" role="group" aria-label="Aspect">
+            <button data-a="45" aria-pressed="true">4:5</button>
+            <button data-a="916" aria-pressed="false">9:16</button>
+          </div>
+          <button class="act-still" aria-pressed="false">Still key-frame</button>
+        </div>
+        <div class="stagewrap">
+          <div class="stage" data-stage>
+            <span class="badge-still">still</span>
+            <span class="badge-loop">loop</span>
+            <div class="comp">
+              <div class="comp-inner">
+                <div class="form f-accent" style="left:72px;top:72px" data-fx="72" data-fy="72"></div>
+                <div class="form" style="left:22px;top:26px" data-fx="22" data-fy="26"></div>
+                <div class="form" style="left:122px;top:26px" data-fx="122" data-fy="26"></div>
+                <div class="form" style="left:22px;top:118px" data-fx="22" data-fy="118"></div>
+                <div class="wordmark-mask"><span class="wordmark">konpo</span></div>
+              </div>
+            </div>
+            <span class="aspect-tag">4:5</span>
+          </div>
+        </div>
+        <p class="note">logo sting · component leads out, forms arrive center-out, lub-dub settle, wordmark wipes up — then forms return to the component so the loop seams clean · loop: return</p>
+      </div>
+
+      <div data-proof="venn">
+        <div class="controls">
+          <button class="primary act-play">▶ Play reveal</button>
+          <button class="act-loop" aria-pressed="false">Loop</button>
+          <span class="ctl-label">canvas</span>
+          <div class="seg act-aspect" role="group" aria-label="Aspect">
+            <button data-a="45" aria-pressed="true">4:5</button>
+            <button data-a="916" aria-pressed="false">9:16</button>
+          </div>
+          <button class="act-still" aria-pressed="false">Still key-frame</button>
+        </div>
+        <div class="stagewrap">
+          <div class="stage" data-stage>
+            <span class="badge-still">still</span>
+            <span class="badge-loop">loop</span>
+            <div class="comp">
+              <svg class="venn" viewBox="0 0 210 210" width="210" height="210" aria-label="Venn poster">
+                <defs><clipPath id="lensClip"><circle cx="82" cy="105" r="60"/></clipPath></defs>
+                <g class="gA"><circle cx="82" cy="105" r="60"/></g>
+                <g class="gB"><circle cx="128" cy="105" r="60"/></g>
+                <circle class="lens" cx="128" cy="105" r="60" fill="#9680FF" clip-path="url(#lensClip)"/>
+              </svg>
+            </div>
+            <span class="aspect-tag">4:5</span>
+          </div>
+        </div>
+        <p class="note">venn · circles slide to overlap (transition), the intersection resolves as the one accent, then part again for a clean seam · loop: return</p>
+      </div>
+
+      <div data-proof="sky">
+        <div class="controls">
+          <button class="primary act-play">▶ Play transition</button>
+          <button class="act-loop" aria-pressed="false">Loop</button>
+          <span class="ctl-label">canvas</span>
+          <div class="seg act-aspect" role="group" aria-label="Aspect">
+            <button data-a="45" aria-pressed="true">4:5</button>
+            <button data-a="916" aria-pressed="false">9:16</button>
+          </div>
+          <button class="act-still" aria-pressed="false">Still key-frame</button>
+        </div>
+        <div class="stagewrap">
+          <div class="stage" data-stage>
+            <span class="badge-still">still</span>
+            <span class="badge-loop">loop</span>
+            <div class="sky skyA"><div class="sun"></div></div>
+            <div class="sky skyB" data-skyb><div class="sun"></div></div>
+            <span class="aspect-tag">4:5</span>
+          </div>
+        </div>
+        <p class="note">sky ramp · mask-wipe down, hold, wipe back to reveal the first sky · transition @ reveal · loop: return</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>every duration and curve above resolves to a name in motion.md · every export is loop-safe (MOT-09)</footer>
+</div>
+
+<script>
+(function(){
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(REDUCED){ var n=document.getElementById('rmNote'); if(n) n.hidden=false; }
+
+  var CURVES = [
+    {key:'standard',  nm:'standard', aka:'In',      bz:[0.40,0.00,0.20,1.00],  css:'cubic-bezier(0.40,0.00,0.20,1.00)',  accent:false},
+    {key:'transition',nm:'transition',aka:'During',  bz:[0.80,0.00,0.20,1.00],  css:'cubic-bezier(0.80,0.00,0.20,1.00)',  accent:false},
+    {key:'exit',      nm:'exit',     aka:'Out',      bz:[0.80,0.00,0.40,1.00],  css:'cubic-bezier(0.80,0.00,0.40,1.00)',  accent:false},
+    {key:'signature', nm:'signature',aka:'brand',    bz:[0.165,0.84,0.44,1.00], css:'cubic-bezier(0.165,0.84,0.44,1.00)', accent:true}
+  ];
+  var CURVE_STROKE = ['#14151A','#5A5F6B','#9AA0AC','#9680FF'];
+
+  function bezierEase(x1,y1,x2,y2){
+    var cx=3*x1, bx=3*(x2-x1)-cx, ax=1-cx-bx;
+    var cy=3*y1, by=3*(y2-y1)-cy, ay=1-cy-by;
+    function sx(t){return ((ax*t+bx)*t+cx)*t;}
+    function sy(t){return ((ay*t+by)*t+cy)*t;}
+    function dx(t){return (3*ax*t+2*bx)*t+cx;}
+    return {
+      sx:sx, sy:sy,
+      atTime:function(x){
+        if(x<=0)return 0; if(x>=1)return 1;
+        var t=x,i,e,d;
+        for(i=0;i<8;i++){e=sx(t)-x; if(Math.abs(e)<1e-6)break; d=dx(t); if(Math.abs(d)<1e-6)break; t-=e/d;}
+        if(t<0)t=0; if(t>1)t=1;
+        return sy(t);
+      }
+    };
+  }
+  CURVES.forEach(function(c){ c.fn=bezierEase(c.bz[0],c.bz[1],c.bz[2],c.bz[3]); });
+
+  var L=44,R=644,T=24,B=300,W=R-L,H=B-T;
+  var gl=document.getElementById('gridlines');
+  for(var i=0;i<=4;i++){
+    var yy=T+H*i/4, xx=L+W*i/4;
+    gl.insertAdjacentHTML('beforeend','<line x1="'+L+'" y1="'+yy+'" x2="'+R+'" y2="'+yy+'" stroke="#ECEDF4" stroke-width="1"/>');
+    gl.insertAdjacentHTML('beforeend','<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+B+'" stroke="#ECEDF4" stroke-width="1"/>');
+  }
+  var curvesG=document.getElementById('curves'), dotsG=document.getElementById('dots'), playhead=document.getElementById('playhead');
+  CURVES.forEach(function(c,idx){
+    var d='M', N=48;
+    for(var s=0;s<=N;s++){ var t=s/N; var px=L+c.fn.sx(t)*W; var py=B-c.fn.sy(t)*H; d+=(s?' L':'')+px.toFixed(1)+' '+py.toFixed(1); }
+    curvesG.insertAdjacentHTML('beforeend','<path d="'+d+'" fill="none" stroke="'+CURVE_STROKE[idx]+'" stroke-width="'+(c.accent?3:2)+'" stroke-linecap="round" opacity="'+(c.accent?1:.85)+'"/>');
+    dotsG.insertAdjacentHTML('beforeend','<circle id="gd'+idx+'" cx="'+L+'" cy="'+B+'" r="'+(c.accent?6:5)+'" fill="'+CURVE_STROKE[idx]+'"/>');
+  });
+  var gdots=CURVES.map(function(_,i){return document.getElementById('gd'+i);});
+
+  var tracksEl=document.getElementById('tracks');
+  CURVES.forEach(function(c,idx){
+    tracksEl.insertAdjacentHTML('beforeend',
+      '<div class="track-row">'+
+        '<div class="track-meta"><div class="nm">'+c.nm+'</div><div class="aka">aka '+c.aka+'</div><div class="bz">'+c.css.replace('cubic-bezier','cb')+'</div></div>'+
+        '<div class="track"><div class="rest"></div><div class="dot'+(c.accent?' accent':'')+'" id="td'+idx+'"></div></div>'+
+      '</div>');
+  });
+  var tdots=CURVES.map(function(_,i){return document.getElementById('td'+i);});
+
+  var curDur=640;
+  document.querySelectorAll('[data-dur]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('[data-dur]').forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true'); curDur=+btn.dataset.dur;
+    });
+  });
+
+  function playTracks(){
+    tdots.forEach(function(d,idx){
+      d.style.transition='none'; d.style.transform='translate(0,-50%)';
+      void d.offsetWidth;
+      if(REDUCED){ d.style.transform='translate(var(--travel),-50%)'; return; }
+      d.style.transition='transform '+curDur+'ms '+CURVES[idx].css;
+      d.style.transform='translate(var(--travel),-50%)';
+    });
+  }
+  function sizeTracks(){
+    tdots.forEach(function(d){
+      var track=d.parentElement; var travel=track.clientWidth-d.offsetWidth-8;
+      d.style.setProperty('--travel',travel+'px');
+    });
+  }
+
+  var rafId=null;
+  function playGraph(){
+    if(rafId) cancelAnimationFrame(rafId);
+    playhead.setAttribute('opacity','1');
+    if(REDUCED){
+      CURVES.forEach(function(c,idx){ gdots[idx].setAttribute('cx',R); gdots[idx].setAttribute('cy',B-c.fn.sy(1)*H); });
+      playhead.setAttribute('x1',R); playhead.setAttribute('x2',R);
+      return;
+    }
+    var start=null;
+    function step(ts){
+      if(start===null)start=ts;
+      var f=(ts-start)/curDur; if(f>1)f=1;
+      var x=L+f*W;
+      playhead.setAttribute('x1',x); playhead.setAttribute('x2',x);
+      CURVES.forEach(function(c,idx){
+        var p=c.fn.atTime(f);
+        gdots[idx].setAttribute('cx',x);
+        gdots[idx].setAttribute('cy',B-p*H);
+      });
+      if(f<1) rafId=requestAnimationFrame(step);
+    }
+    rafId=requestAnimationFrame(step);
+  }
+
+  var loopLabBtn=document.getElementById('loopLab'), labTimer=null;
+  function runLab(){
+    sizeTracks(); playTracks(); playGraph();
+    if(loopLabBtn.getAttribute('aria-pressed')==='true' && !REDUCED){ labTimer=setTimeout(runLab, curDur+700); }
+  }
+  document.getElementById('playLab').addEventListener('click',function(){
+    if(labTimer){clearTimeout(labTimer);labTimer=null;} loopLabBtn.setAttribute('aria-pressed','false');
+    runLab();
+  });
+  loopLabBtn.addEventListener('click',function(){
+    var on=loopLabBtn.getAttribute('aria-pressed')==='true';
+    if(on){ loopLabBtn.setAttribute('aria-pressed','false'); if(labTimer){clearTimeout(labTimer);labTimer=null;} }
+    else { loopLabBtn.setAttribute('aria-pressed','true'); runLab(); }
+  });
+  window.addEventListener('resize',sizeTracks);
+  window.addEventListener('load',sizeTracks); sizeTracks();
+
+  var C={ standard:'cubic-bezier(0.40,0.00,0.20,1.00)', transition:'cubic-bezier(0.80,0.00,0.20,1.00)',
+          exit:'cubic-bezier(0.80,0.00,0.40,1.00)', signature:'cubic-bezier(0.165,0.84,0.44,1.00)' };
+  var D={ beat:200, base:400, reveal:640, hold:1000 };
+
+  function setAspect(proof, tall){
+    var stage=proof.querySelector('[data-stage]');
+    stage.classList.toggle('tall',tall);
+    stage.querySelector('.aspect-tag').textContent = tall?'9:16':'4:5';
+  }
+
+  function stingSet(proof, settled, animate){
+    var forms=proof.querySelectorAll('.form'); var wm=proof.querySelector('.wordmark');
+    var cx=105, cy=105;
+    forms.forEach(function(f,i){
+      var fx=+f.dataset.fx+33, fy=+f.dataset.fy+33;
+      if(settled){
+        if(animate){ f.style.transition='transform '+D.reveal+'ms '+C.signature+', opacity '+D.base+'ms '+C.standard+', filter '+D.base+'ms '+C.standard; f.style.transitionDelay=(i*90)+'ms'; }
+        else f.style.transition='none';
+        f.style.transform='translate(0,0) scale(1)'; f.style.opacity='1'; f.style.filter='blur(0px)';
+      } else {
+        f.style.transition='none';
+        var dx=cx-fx, dy=cy-fy;
+        f.style.transform='translate('+dx+'px,'+dy+'px) scale(1.12)'; f.style.opacity='0'; f.style.filter='blur(6px)';
+      }
+    });
+    if(settled){
+      if(animate){ wm.style.transition='transform '+D.base+'ms '+C.standard; wm.style.transitionDelay=(D.reveal-40)+'ms'; }
+      else wm.style.transition='none';
+      wm.style.transform='translateY(0)';
+    } else { wm.style.transition='none'; wm.style.transform='translateY(115%)'; }
+  }
+  function stingOut(proof){
+    var forms=proof.querySelectorAll('.form'); var wm=proof.querySelector('.wordmark');
+    var cx=105, cy=105, nF=forms.length;
+    wm.style.transition='transform '+D.beat+'ms '+C.exit; wm.style.transitionDelay='0ms'; wm.style.transform='translateY(115%)';
+    forms.forEach(function(f,i){
+      var fx=+f.dataset.fx+33, fy=+f.dataset.fy+33; var dx=cx-fx, dy=cy-fy;
+      f.style.transition='transform '+D.base+'ms '+C.exit+', opacity '+D.base+'ms '+C.exit+', filter '+D.base+'ms '+C.exit;
+      f.style.transitionDelay=((nF-1-i)*70)+'ms';
+      f.style.transform='translate('+dx+'px,'+dy+'px) scale(1.12)'; f.style.opacity='0'; f.style.filter='blur(6px)';
+    });
+  }
+
+  function vennSet(proof, settled, animate){
+    var gA=proof.querySelector('.gA'), gB=proof.querySelector('.gB'), lens=proof.querySelector('.lens');
+    if(settled){
+      if(animate){ gA.style.transition=gB.style.transition='transform '+D.base+'ms '+C.transition; gA.style.transitionDelay=gB.style.transitionDelay='0ms'; }
+      else gA.style.transition=gB.style.transition='none';
+      gA.style.transform='translateX(0)'; gB.style.transform='translateX(0)';
+      if(animate){ lens.style.transition='opacity '+D.beat+'ms '+C.standard; lens.style.transitionDelay=(D.base+D.beat)+'ms'; }
+      else lens.style.transition='none';
+      lens.style.opacity='1';
+    } else {
+      gA.style.transition=gB.style.transition=lens.style.transition='none';
+      gA.style.transform='translateX(-150px)'; gB.style.transform='translateX(150px)'; lens.style.opacity='0';
+    }
+  }
+  function vennOut(proof){
+    var gA=proof.querySelector('.gA'), gB=proof.querySelector('.gB'), lens=proof.querySelector('.lens');
+    lens.style.transition='opacity '+D.beat+'ms '+C.exit; lens.style.transitionDelay='0ms'; lens.style.opacity='0';
+    gA.style.transition=gB.style.transition='transform '+D.base+'ms '+C.exit; gA.style.transitionDelay=gB.style.transitionDelay=D.beat+'ms';
+    gA.style.transform='translateX(-150px)'; gB.style.transform='translateX(150px)';
+  }
+
+  function skySet(proof, settled, animate){
+    var b=proof.querySelector('[data-skyb]');
+    if(settled){
+      if(animate){ b.style.transition='clip-path '+D.reveal+'ms '+C.transition; }
+      else b.style.transition='none';
+      b.style.clipPath='inset(0 0 0% 0)';
+    } else { b.style.transition='none'; b.style.clipPath='inset(0 0 100% 0)'; }
+  }
+  function skyOut(proof){
+    var b=proof.querySelector('[data-skyb]');
+    b.style.transition='clip-path '+D.reveal+'ms '+C.transition; b.style.clipPath='inset(0 0 100% 0)';
+  }
+
+  var TYPES={
+    sting:{ reset:function(p){stingSet(p,false,false);}, inn:function(p,a){stingSet(p,true,a);}, out:stingOut, still:function(p){stingSet(p,true,false);}, t:{IN:1100,HOLD:1100,OUT:650,GAP:250} },
+    venn: { reset:function(p){vennSet(p,false,false);}, inn:function(p,a){vennSet(p,true,a);}, out:vennOut, still:function(p){vennSet(p,true,false);}, t:{IN:850,HOLD:1100,OUT:600,GAP:250} },
+    sky:  { reset:function(p){skySet(p,false,false);}, inn:function(p,a){skySet(p,true,a);}, out:skyOut, still:function(p){skySet(p,true,false);}, t:{IN:700,HOLD:1100,OUT:700,GAP:180} }
+  };
+
+  function clearAll(st){ st.timers.forEach(clearTimeout); st.timers=[]; }
+  function schedule(st,fn,delay){ var id=setTimeout(fn,delay); st.timers.push(id); return id; }
+
+  function runCycle(proof,H,st){
+    if(!st.looping) return;
+    H.reset(proof); void proof.offsetWidth; H.inn(proof,true);
+    schedule(st,function(){ if(st.looping) H.out(proof); }, H.t.IN+H.t.HOLD);
+    schedule(st,function(){ if(st.looping) runCycle(proof,H,st); }, H.t.IN+H.t.HOLD+H.t.OUT+H.t.GAP);
+  }
+
+  document.querySelectorAll('[data-proof]').forEach(function(proof){
+    var H=TYPES[proof.dataset.proof];
+    var st={looping:false,timers:[]};
+    var stage=proof.querySelector('[data-stage]');
+    var loopBtn=proof.querySelector('.act-loop');
+    var stillBtn=proof.querySelector('.act-still');
+    H.reset(proof);
+
+    function stopLoop(){ st.looping=false; clearAll(st); loopBtn.setAttribute('aria-pressed','false'); stage.classList.remove('showloop'); }
+
+    proof.querySelector('.act-play').addEventListener('click',function(){
+      stopLoop();
+      stage.classList.remove('showstill'); stillBtn.setAttribute('aria-pressed','false');
+      H.reset(proof); void proof.offsetWidth;
+      if(REDUCED){ H.still(proof); return; }
+      H.inn(proof,true);
+    });
+
+    loopBtn.addEventListener('click',function(){
+      var on=loopBtn.getAttribute('aria-pressed')==='true';
+      if(on){ stopLoop(); H.still(proof); return; }
+      stillBtn.setAttribute('aria-pressed','false'); stage.classList.remove('showstill');
+      loopBtn.setAttribute('aria-pressed','true'); stage.classList.add('showloop');
+      st.looping=true;
+      if(REDUCED){ H.still(proof); return; }
+      runCycle(proof,H,st);
+    });
+
+    proof.querySelectorAll('.act-aspect button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        proof.querySelectorAll('.act-aspect button').forEach(function(b){b.setAttribute('aria-pressed','false');});
+        btn.setAttribute('aria-pressed','true'); setAspect(proof, btn.dataset.a==='916');
+      });
+    });
+
+    stillBtn.addEventListener('click',function(){
+      stopLoop();
+      var on=stillBtn.getAttribute('aria-pressed')==='true';
+      if(on){ stillBtn.setAttribute('aria-pressed','false'); stage.classList.remove('showstill'); H.reset(proof); }
+      else { stillBtn.setAttribute('aria-pressed','true'); stage.classList.add('showstill'); H.still(proof); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

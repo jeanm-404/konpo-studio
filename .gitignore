@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.env
+.env.*
+!.env.example
+
+# commercial typefaces (Duplet, Neue Haas) — not redistributed in this public repo
+public/fonts/*.otf
+public/fonts/*.ttf

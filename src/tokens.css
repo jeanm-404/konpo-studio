@@ -1,0 +1,161 @@
+/* ============================================================
+   Konpo Studio — tokens
+   Chrome tokens lifted verbatim from the Movo editor
+   (movo-video-craziness.vercel.app/editor). Only deviation:
+   accent hue swapped to Konpo purple. Posts keep Konpo brand.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Neue Haas Display';
+  src: url('/fonts/NeueHaasDisplayRoman.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Neue Haas Display';
+  src: url('/fonts/NeueHaasDisplayMediu.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Duplet';
+  src: url('/fonts/Duplet-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Duplet';
+  src: url('/fonts/Duplet-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Duplet';
+  src: url('/fonts/Duplet-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --ed-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* the brand under management is set in Duplet — posts are artwork, not chrome */
+  --post-font: 'Duplet', -apple-system, 'Helvetica Neue', sans-serif;
+}
+
+:root {
+  /* LOG-01 — the only legal logo inks (konpo-brain/logo.md) */
+  --logo-ink-light: #1E003C;
+  --logo-ink-dark: #D8C8FF;
+}
+
+[data-theme="light"] {
+  --ed-logo-ink: var(--logo-ink-light);
+  --ed-bg: #f6f6f7;
+  --ed-panel: #fff;
+  --ed-surface: #fff;
+  --ed-surface-lo: #f6f6f7;
+  --ed-surface-mid: #e8e8ec;
+  --ed-border: #e3e3e7;
+  --ed-divider: #e3e3e7;
+  --ed-overlay: #0000000d;
+  --ed-text: #0e0e10;
+  --ed-text-secondary: #6b6b72;
+  --ed-text-tertiary: #a1a1a8;
+  --ed-text-muted: #6b6b72;
+  --ed-text-dim: #a1a1a8;
+  --ed-text-faint: #a1a1a8;
+  --ed-accent: #d5cbff;            /* movo: #c8e0ff — konpo purple pastel */
+  --ed-accent-strong: #9680ff;     /* movo: #0293ff — konpo purple */
+  --ed-on-accent: #000;
+  --ed-focus-ring: var(--ed-accent-strong);
+  --ed-btn-bg: var(--ed-surface-lo);
+  --ed-dot: var(--ed-border);
+  --ed-dropdown-bg: var(--ed-panel);
+  --ed-switcher-bg: var(--ed-surface-lo);
+  --ed-switcher-active: var(--ed-surface-mid);
+  --ed-selected-outline: var(--ed-text);
+  --ed-selected-bg: var(--ed-surface-mid);
+  --ed-canvas-bg: #f9f9f9;
+  --ed-thumb-bg: #f6f6f7;
+  --ed-slider-track: var(--ed-surface-lo);
+  --ed-slider-fill: var(--ed-surface-mid);
+  --ed-slider-thumb-bg: var(--ed-text);
+}
+
+[data-theme="dark"] {
+  --ed-logo-ink: var(--logo-ink-dark);
+  --ed-bg: #0b0b0c;
+  --ed-panel: #151517;
+  --ed-surface: #151517;
+  --ed-surface-lo: #1d1d20;
+  --ed-surface-mid: #2a2a2e;
+  --ed-border: #2c2c30;
+  --ed-divider: #2c2c30;
+  --ed-overlay: #ffffff0f;
+  --ed-text: #f4f4f5;
+  --ed-text-secondary: #9a9aa2;
+  --ed-text-tertiary: #6b6b72;
+  --ed-text-muted: #9a9aa2;
+  --ed-text-dim: #6b6b72;
+  --ed-text-faint: #6b6b72;
+  --ed-accent: #d5cbff;
+  --ed-accent-strong: #9680ff;
+  --ed-on-accent: #000;
+  --ed-focus-ring: var(--ed-accent-strong);
+  --ed-btn-bg: var(--ed-surface-lo);
+  --ed-dot: var(--ed-border);
+  --ed-dropdown-bg: var(--ed-panel);
+  --ed-switcher-bg: var(--ed-surface-lo);
+  --ed-switcher-active: var(--ed-surface-mid);
+  --ed-selected-outline: var(--ed-text);
+  --ed-selected-bg: var(--ed-surface-mid);
+  --ed-canvas-bg: #000;
+  --ed-thumb-bg: #f6f6f7;
+  --ed-slider-track: var(--ed-surface-lo);
+  --ed-slider-fill: var(--ed-surface-mid);
+  --ed-slider-thumb-bg: var(--ed-text);
+}
+
+/* ---- movo type scale ---- */
+.ed-type-session    { font-family: var(--ed-font); font-size: 14px; font-weight: 500; line-height: 1.2; }
+.ed-type-section    { font-family: var(--ed-font); font-size: 12px; font-weight: 500; line-height: 1; }
+.ed-type-regular    { font-family: var(--ed-font); font-size: 12px; font-weight: 400; line-height: 1.2; }
+.ed-type-controller { font-family: var(--ed-font); font-size: 11px; font-weight: 400; line-height: 1; }
+.ed-type-detail     { font-family: var(--ed-font); font-size: 10px; font-weight: 300; line-height: 1.4; }
+.ed-type-toolkit    { font-family: var(--ed-font); font-size: 9px;  font-weight: 300; line-height: 1.4; }
+
+/* ---- movo frost panel ---- */
+.ed-panel-frost {
+  background: color-mix(in srgb, var(--ed-panel) 90%, transparent);
+  -webkit-backdrop-filter: blur(150px);
+  backdrop-filter: blur(150px);
+  border: 0.5px solid var(--ed-border);
+}
+
+/* ---- POST SURFACES (the artwork — Konpo brand, untouched) ---- */
+/* --post-display: display-type ink — deep violet on light, lavender on dark (COL-08)
+   --post-accent-text: accent WORD ink. COL-03/04 — periwinkle fails contrast as
+   text on light, so light surfaces use a deeper violet (#7257ff, passes AA at
+   display size); dark uses lavender periwinkle. Never raw #9680ff as text. */
+.post[data-surface="main"]  { --post-bg: #f2f0f8; --post-text: #1d1d1d; --post-muted: #6c6c6c; --post-accent: #9680ff; --post-accent-text: #7257ff; --post-logo-ink: var(--logo-ink-light); --post-display: #1E003C; }
+.post[data-surface="white"] { --post-bg: #ffffff; --post-text: #1d1d1d; --post-muted: #6c6c6c; --post-accent: #9680ff; --post-accent-text: #7257ff; --post-logo-ink: var(--logo-ink-light); --post-display: #1E003C; }
+.post[data-surface="tint"]  { --post-bg: #e4ddfb; --post-text: #1d1d1d; --post-muted: #55506b; --post-accent: #7257ff; --post-accent-text: #5a2fd6; --post-logo-ink: var(--logo-ink-light); --post-display: #1E003C; }
+.post[data-surface="dark"]  { --post-bg: #090909; --post-text: #ffffff; --post-muted: rgba(255,255,255,0.70); --post-accent: #b3a4ff; --post-accent-text: #b3a4ff; --post-logo-ink: var(--logo-ink-dark); --post-display: #D8C8FF; }
+/* gradient posts — the ramp is the surface; only the footer ink matters (per colors.md footer-ink) */
+.post[data-surface="sky-light"] { --post-bg: transparent; --post-text: #1d1d1d; --post-muted: #6c6c6c; --post-accent: #9680ff; --post-logo-ink: var(--logo-ink-light); }
+.post[data-surface="sky-dark"]  { --post-bg: transparent; --post-text: #ffffff; --post-muted: rgba(255,255,255,0.70); --post-accent: #b3a4ff; --post-logo-ink: var(--logo-ink-dark); }
+
+/* ---- base ---- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body {
+  background: var(--ed-bg);
+  color: var(--ed-text);
+  font-family: var(--ed-font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; padding: 0; }
+input, textarea, select { font: inherit; color: inherit; }
